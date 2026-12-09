@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Conectando… · Pulso</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;color:#3f3f46}</style></head>
+<body><p id="m">Volviendo a Pulso…</p>
+<script>
+// Puente OAuth para el piloto local: la red exige una URL https registrada; esta página
+// reenvía el código y el state (firmado, de un solo uso práctico) a la instancia local de Pulso.
+// Destino fijo: no acepta destinos arbitrarios (evita redirecciones abiertas).
+// En la nube, la URL de retorno registrada pasa a ser la del backend y este puente deja de usarse.
+(function () {
+  var TARGET = 'http://localhost:5173/api/oauth/instagram/callback';
+  var q = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ['code', 'state', 'error', 'error_description', 'scopes'].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+  if (!out.get('state')) { document.getElementById('m').textContent = 'Falta el parámetro state. Vuelve a iniciar la conexión desde Pulso.'; return; }
+  location.replace(TARGET + '?' + out.toString());
+})();
+</script></body></html>
